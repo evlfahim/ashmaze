@@ -1,4 +1,4 @@
-import type { Game, GameStatus } from './game';
+import type { Game, GameStatus } from './game.js';
 
 export const TICK_MS = 100;
 export const TICK_DRAIN = 1;

@@ -18,7 +18,7 @@ export interface RenderModel {
   turns: number;
 }
 
-import type { Game } from './game';
+import type { Game } from './game.js';
 
 export function renderModel(game: Game): RenderModel {
   const { maze, heat, state } = game;

@@ -1,4 +1,4 @@
-import type { Game } from './game';
+import type { Game } from './game.js';
 
 export function describeGame(game: Game): string {
   const { state } = game;

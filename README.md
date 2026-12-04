@@ -34,7 +34,7 @@ index.html           Entry page
 
 ## Core API (plugin-friendly)
 
-`packages/core` is pure TypeScript with zero DOM dependencies. Import from `packages/core/src/index.ts` (or build it as an npm package):
+`packages/core` is pure TypeScript with zero DOM dependencies. Import from source (`packages/core/src/index.ts`) or from the built package (`packages/core/dist/index.js`, built via `npm run build:core`):
 
 ```ts
 import {
@@ -53,7 +53,7 @@ const code = encodeRun(gameToRunData(game, ['e']));
 
 ### Wrapping as a plugin
 
-- **npm package**: publish `packages/core` with `main`/`types` pointing at the built `index.js`/`index.d.ts`; consumers import `createGame`, `step`, `renderModel`, etc.
+- **npm package**: `packages/core` ships `main`/`types`/`exports` pointing at the built `dist/index.js`/`dist/index.d.ts` (run `npm run build:core` first); consumers import `createGame`, `step`, `renderModel`, etc. from `@ashmaze/core`.
 - **Web Component**: wrap a `<canvas>` or `<div>` in a custom element; call `renderModel(game)` and draw the returned `RenderModel` (cells, walls, zones, player, exit).
 - **Browser extension / VS Code-style plugin**: the same pure API works in an extension background script or webview; persist best runs via `loadBest`/`saveBest` with a `StorageLike` adapter (e.g. `chrome.storage.local`).
 - **Headless/CLI**: `replayRun(code)` replays a run deterministically; `computeScore` gives the score; no DOM needed.

@@ -1,6 +1,6 @@
-import { generateMaze, type Maze } from './maze';
-import { generateHeatMap, type HeatMap } from './heat';
-import { move, type Direction, type PlayerState, type MoveResult, MAX_ENERGY } from './rules';
+import { generateMaze, type Maze } from './maze.js';
+import { generateHeatMap, type HeatMap } from './heat.js';
+import { move, type Direction, type PlayerState, type MoveResult, MAX_ENERGY } from './rules.js';
 
 export type GameStatus = 'playing' | 'won' | 'lost';
 

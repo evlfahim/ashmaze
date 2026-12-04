@@ -1,5 +1,5 @@
-import type { Maze } from './maze';
-import type { HeatMap, HeatZone } from './heat';
+import type { Maze } from './maze.js';
+import type { HeatMap, HeatZone } from './heat.js';
 
 export type Direction = 'n' | 'e' | 's' | 'w';
 

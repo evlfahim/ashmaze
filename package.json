@@ -2,13 +2,15 @@
   "name": "ashmaze",
   "version": "1.0.0",
   "description": "AshMaze: browser maze where heat and ash are the movement rules",
-  "main": "index.js",
+  "main": "packages/core/dist/index.js",
   "scripts": {
     "test": "vitest run",
     "test:watch": "vitest",
     "dev": "vite",
-    "build": "vite build",
-    "typecheck": "tsc --noEmit"
+    "build": "npm run build:core && vite build",
+    "typecheck": "tsc --noEmit",
+    "build:core": "npm --prefix packages/core run build",
+    "prepack": "npm run build:core"
   },
   "keywords": [],
   "author": "",
@@ -17,5 +19,16 @@
     "typescript": "^7.0.2",
     "vite": "^8.4.1",
     "vitest": "^5.1.2"
+  },
+  "types": "packages/core/dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./packages/core/dist/index.d.ts",
+      "import": "./packages/core/dist/index.js"
+    },
+    "./core": {
+      "types": "./packages/core/dist/index.d.ts",
+      "import": "./packages/core/dist/index.js"
+    }
   }
 }

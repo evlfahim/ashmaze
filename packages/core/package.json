@@ -1,0 +1,19 @@
+{
+  "name": "@ashmaze/core",
+  "version": "1.0.0",
+  "description": "Pure core logic for AshMaze: maze generation, heat simulation, rules, scoring. No DOM access.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json"
+  },
+  "license": "MIT"
+}

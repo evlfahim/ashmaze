@@ -1,5 +1,5 @@
-import { createGame, step, type Game } from './game';
-import type { Direction } from './rules';
+import { createGame, step, type Game } from './game.js';
+import type { Direction } from './rules.js';
 
 export interface RunData {
   seed: number;
