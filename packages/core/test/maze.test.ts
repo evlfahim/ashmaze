@@ -33,10 +33,10 @@ describe('generateMaze', () => {
       const y = Math.floor(idx / maze.width);
       const cell = maze.cells[idx]!;
       const neighbors: Array<[number, number, boolean]> = [
-        [x - 1, y, cell.walls.n],
-        [x + 1, y, cell.walls.e],
-        [x, y - 1, cell.walls.w],
-        [x, y + 1, cell.walls.s],
+        [x, y - 1, !cell.walls.n],
+        [x + 1, y, !cell.walls.e],
+        [x, y + 1, !cell.walls.s],
+        [x - 1, y, !cell.walls.w],
       ];
       for (const [nx, ny, open] of neighbors) {
         if (nx < 0 || ny < 0 || nx >= maze.width || ny >= maze.height) continue;

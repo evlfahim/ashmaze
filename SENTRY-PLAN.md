@@ -29,7 +29,7 @@ Keep packages/core pure (maze gen, heat simulation, rules, scoring) with no DOM 
 ## Steps
 - [x] 1. npm init -y && npm install -D typescript vitest vite && npm test -- --run
 - [x] 2. Add tsconfig.json and a failing core test for maze generation
-- [ ] 3. Implement seeded maze generator in packages/core and make the test pass
+- [x] 3. Implement seeded maze generator in packages/core and make the test pass
 - [ ] 4. Add heat map model with hot/ash/cool tiles and unit tests
 - [ ] 5. Implement movement rules: ash blocks, heat drains energy, cool tiles restore/open paths
 - [ ] 6. Add turn-based game loop and tests for win/loss conditions
