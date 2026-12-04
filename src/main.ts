@@ -2,12 +2,16 @@ import { createGame, step, type Game } from '../packages/core/src/game';
 import { renderModel } from '../packages/core/src/render';
 import { describeGame, describeMove } from '../packages/core/src/a11y';
 import type { Direction } from '../packages/core/src/rules';
+import { computeScore, loadBest, saveBest, type BestRun } from '../packages/core/src/score';
 
 const WIDTH = 16;
 const HEIGHT = 16;
 const SEED = 20241204;
 
 let game: Game = createGame({ seed: SEED, width: WIDTH, height: HEIGHT });
+let startTime = performance.now();
+let elapsedMs = 0;
+let best: BestRun | null = loadBest(localStorage);
 
 const canvas = document.getElementById('board') as HTMLCanvasElement;
 const ctx = canvas.getContext('2d')!;
@@ -15,6 +19,9 @@ const energyEl = document.getElementById('energy')!;
 const turnsEl = document.getElementById('turns')!;
 const statusEl = document.getElementById('status')!;
 const liveEl = document.getElementById('live')!;
+const timeEl = document.getElementById('time')!;
+const scoreEl = document.getElementById('score')!;
+const bestEl = document.getElementById('best')!;
 
 const ZONE_COLORS: Record<string, string> = {
   hot: '#e2572b',
@@ -73,9 +80,14 @@ function draw() {
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText('P', px, py);
 
+  if (game.state.status === 'playing') elapsedMs = performance.now() - startTime;
   energyEl.textContent = String(m.energy);
   turnsEl.textContent = String(m.turns);
   statusEl.textContent = m.status;
+  timeEl.textContent = (elapsedMs / 1000).toFixed(1) + 's';
+  const score = computeScore({ status: game.state.status, turns: m.turns, energy: m.energy, elapsedMs });
+  scoreEl.textContent = String(score);
+  bestEl.textContent = best ? String(best.score) : '—';
   canvas.setAttribute('aria-label', describeGame(game));
 }
 
@@ -93,6 +105,8 @@ function handleKey(e: KeyboardEvent) {
   if (e.key === 'r' || e.key === 'R') {
     e.preventDefault();
     game = createGame({ seed: SEED, width: WIDTH, height: HEIGHT });
+    startTime = performance.now();
+    elapsedMs = 0;
     draw();
     announce('Game restarted. ' + describeGame(game));
     return;
@@ -102,9 +116,16 @@ function handleKey(e: KeyboardEvent) {
   e.preventDefault();
   const res = step(game, dir);
   game = res.game;
+  if (game.state.status !== 'playing') {
+    elapsedMs = performance.now() - startTime;
+    const score = computeScore({ status: game.state.status, turns: game.state.turns, energy: game.state.player.energy, elapsedMs });
+    const run: BestRun = { score, turns: game.state.turns, elapsedMs, seed: SEED, date: new Date().toISOString() };
+    best = saveBest(localStorage, run);
+  }
   draw();
   announce(describeMove(res.result.moved, res.result.reason, res.result.zone) + ' ' + describeGame(game));
 }
 
 window.addEventListener('keydown', handleKey);
+setInterval(() => { if (game.state.status === 'playing') draw(); }, 100);
 draw();
