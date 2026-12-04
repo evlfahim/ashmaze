@@ -13,3 +13,10 @@ canvas:focus-visible { outline: 3px solid #ffd27a; outline-offset: 3px; }
 .skip-link:focus { left: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.runcode { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; margin: 0.75rem 0; }
+.runcode label { font-weight: 600; }
+.runcode input { flex: 1 1 280px; padding: 0.4rem 0.5rem; border-radius: 6px; border: 1px solid #444; background: #1c1713; color: #f5ede4; font-family: monospace; }
+.runcode button { padding: 0.4rem 0.8rem; border-radius: 6px; border: 1px solid #444; background: #2a221c; color: #f5ede4; cursor: pointer; }
+.runcode button:hover { background: #3a2e25; }
+.runcode .hint { flex-basis: 100%; margin: 0; font-size: 0.8rem; opacity: 0.8; }

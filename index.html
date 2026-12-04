@@ -22,6 +22,13 @@
     <div>Best <strong id="best">—</strong></div>
   </section>
   <canvas id="board" width="640" height="640" role="img" tabindex="0" aria-label="Maze board"></canvas>
+  <section class="runcode" aria-label="Shareable run code">
+    <label for="runcode">Run code</label>
+    <input id="runcode" type="text" spellcheck="false" autocomplete="off" aria-describedby="runcode-help" />
+    <button id="copy-code" type="button">Copy</button>
+    <button id="load-code" type="button">Load</button>
+    <p id="runcode-help" class="hint">Copy the code to share this run, or paste one to replay it.</p>
+  </section>
   <p class="hint" id="hint">Arrow keys / WASD to move. Ash blocks, hot tiles drain energy, cool tiles restore it. Press R to restart.</p>
   <p class="sr-only" role="status" aria-live="polite" id="live"></p>
 </main>

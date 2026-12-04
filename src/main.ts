@@ -3,12 +3,14 @@ import { renderModel } from '../packages/core/src/render';
 import { describeGame, describeMove } from '../packages/core/src/a11y';
 import type { Direction } from '../packages/core/src/rules';
 import { computeScore, loadBest, saveBest, type BestRun } from '../packages/core/src/score';
+import { encodeRun, decodeRun, replayRun } from '../packages/core/src/replay';
 
 const WIDTH = 16;
 const HEIGHT = 16;
 const SEED = 20241204;
 
 let game: Game = createGame({ seed: SEED, width: WIDTH, height: HEIGHT });
+let moveHistory: Direction[] = [];
 let startTime = performance.now();
 let elapsedMs = 0;
 let best: BestRun | null = loadBest(localStorage);
@@ -22,6 +24,9 @@ const liveEl = document.getElementById('live')!;
 const timeEl = document.getElementById('time')!;
 const scoreEl = document.getElementById('score')!;
 const bestEl = document.getElementById('best')!;
+const runcodeEl = document.getElementById('runcode') as HTMLInputElement;
+const copyBtn = document.getElementById('copy-code') as HTMLButtonElement;
+const loadBtn = document.getElementById('load-code') as HTMLButtonElement;
 
 const ZONE_COLORS: Record<string, string> = {
   hot: '#e2572b',
@@ -105,8 +110,10 @@ function handleKey(e: KeyboardEvent) {
   if (e.key === 'r' || e.key === 'R') {
     e.preventDefault();
     game = createGame({ seed: SEED, width: WIDTH, height: HEIGHT });
+    moveHistory = [];
     startTime = performance.now();
     elapsedMs = 0;
+    runcodeEl.value = '';
     draw();
     announce('Game restarted. ' + describeGame(game));
     return;
@@ -116,6 +123,8 @@ function handleKey(e: KeyboardEvent) {
   e.preventDefault();
   const res = step(game, dir);
   game = res.game;
+  moveHistory.push(dir);
+  runcodeEl.value = encodeRun({ seed: game.state.seed, width: game.state.width, height: game.state.height, moves: moveHistory });
   if (game.state.status !== 'playing') {
     elapsedMs = performance.now() - startTime;
     const score = computeScore({ status: game.state.status, turns: game.state.turns, energy: game.state.player.energy, elapsedMs });
@@ -125,6 +134,26 @@ function handleKey(e: KeyboardEvent) {
   draw();
   announce(describeMove(res.result.moved, res.result.reason, res.result.zone) + ' ' + describeGame(game));
 }
+
+copyBtn.addEventListener('click', async () => {
+  runcodeEl.value = encodeRun({ seed: game.state.seed, width: game.state.width, height: game.state.height, moves: moveHistory });
+  try { await navigator.clipboard.writeText(runcodeEl.value); announce('Run code copied.'); }
+  catch { runcodeEl.select(); announce('Run code in the field; copy manually.'); }
+});
+loadBtn.addEventListener('click', () => {
+  try {
+    const data = decodeRun(runcodeEl.value);
+    game = replayRun(runcodeEl.value);
+    moveHistory = data.moves;
+    startTime = performance.now();
+    elapsedMs = 0;
+    if (game.state.status !== 'playing') elapsedMs = 0;
+    draw();
+    announce('Loaded run code. ' + describeGame(game));
+  } catch (err) {
+    announce('Invalid run code.');
+  }
+});
 
 window.addEventListener('keydown', handleKey);
 setInterval(() => { if (game.state.status === 'playing') draw(); }, 100);
