@@ -7,4 +7,9 @@ h1 { margin: 0; font-size: 1.8rem; letter-spacing: 0.05em; }
 .hud { display: flex; gap: 1.5rem; padding: 0.5rem 0; font-variant-numeric: tabular-nums; }
 .hud strong { color: #ffd27a; }
 canvas { width: 100%; height: auto; background: #1e1712; border: 1px solid #3a2c22; border-radius: 8px; }
+canvas:focus-visible { outline: 3px solid #ffd27a; outline-offset: 3px; }
 .hint { color: #a8927c; font-size: 0.85rem; }
+.skip-link { position: absolute; left: -9999px; top: 0; background: #ffd27a; color: #14100e; padding: 0.5rem 1rem; border-radius: 0 0 8px 0; z-index: 10; font-weight: 600; }
+.skip-link:focus { left: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

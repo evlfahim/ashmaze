@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="/src/style.css" />
 </head>
 <body>
+<a class="skip-link" href="#board">Skip to maze board</a>
 <main class="app">
   <header>
     <h1>AshMaze</h1>
@@ -17,8 +18,9 @@
     <div>Turns <strong id="turns">0</strong></div>
     <div>Status <strong id="status">playing</strong></div>
   </section>
-  <canvas id="board" width="640" height="640" role="img" aria-label="Maze board"></canvas>
-  <p class="hint">Arrow keys / WASD to move. Ash blocks, hot tiles drain energy, cool tiles restore it.</p>
+  <canvas id="board" width="640" height="640" role="img" tabindex="0" aria-label="Maze board"></canvas>
+  <p class="hint" id="hint">Arrow keys / WASD to move. Ash blocks, hot tiles drain energy, cool tiles restore it. Press R to restart.</p>
+  <p class="sr-only" role="status" aria-live="polite" id="live"></p>
 </main>
 <script type="module" src="/src/main.ts"></script>
 </body>
