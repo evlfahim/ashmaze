@@ -1,6 +1,6 @@
 # AshMaze
 
-A browser maze where heat and ash are the movement rules, not decoration: hot tiles block/drain energy, ash tiles block, cool tiles restore energy and open paths. Seeded, replayable, and built on a pure core that can be wrapped as a plugin.
+A browser maze where heat and ash are the movement rules, not decoration: ash tiles block, hot tiles drain energy, cool tiles restore energy. Seeded, replayable, and built on a pure core that can be wrapped as a plugin.
 
 ## Quick start
 
@@ -8,7 +8,7 @@ A browser maze where heat and ash are the movement rules, not decoration: hot ti
 npm install
 npm run dev        # start the dev server (Vite)
 npm run build      # production build into dist/
-npm test           # run the Vitest suite (44 tests)
+npm test           # run the Vitest suite (46 tests)
 npm run typecheck  # tsc --noEmit
 ```
 

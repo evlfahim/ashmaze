@@ -26,9 +26,11 @@ describe('turn-based game loop', () => {
   });
 
   it('wins when reaching the exit cell', () => {
-    // 1x1 maze: start == exit
+    // 1x1 maze: start == exit -> auto-win at creation
     const g = createGame({ seed: 1, width: 1, height: 1 });
-    // start equals exit; check win condition via step? No step needed.
+    expect(g.state.status).toBe('won');
+    expect(isWin(g.state)).toBe(true);
+    expect(g.state.turns).toBe(0);
     // Instead test with a 2x1 maze where exit is reachable.
     const g2 = createGame({ seed: findExitSeed(2, 1), width: 2, height: 1 });
     const r = step(g2, 'e');

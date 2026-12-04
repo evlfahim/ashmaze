@@ -1,8 +1,8 @@
 # AshMaze
 
-> A browser maze where heat and ash are the movement rules, not decoration: hot tiles block, cool tiles open, and the player routes around or through changing thermal pressure.
+> A browser maze where heat and ash are the movement rules, not decoration: ash tiles block, hot tiles drain energy, cool tiles restore energy, and the player routes around or through changing thermal pressure.
 
-Task: AshMaze: browser maze where ash/heat blocks paths and cool tiles open them; better than generic mazes by making heat the mechanic #game #web _(idea from Jarvis)_
+Task: AshMaze: browser maze where ash blocks paths, heat drains energy, and cool tiles restore energy; better than generic mazes by making heat the mechanic #game #web _(idea from Jarvis)_
 
 ## Why it is better than what exists
 - Generic maze generators that treat heat as cosmetic
@@ -13,7 +13,7 @@ Task: AshMaze: browser maze where ash/heat blocks paths and cool tiles open them
 ## Features
 - Procedurally generated maze with seeded runs
 - Tile heat map with hot/ash/cool zones
-- Movement rules: ash blocks, heat drains energy, cool tiles restore or open paths
+- Movement rules: ash blocks, hot tiles drain energy, cool tiles restore energy
 - Turn-based and real-time modes
 - Score, timer, and best-run persistence
 - Seeded replay and shareable run codes
@@ -42,4 +42,4 @@ Keep packages/core pure (maze gen, heat simulation, rules, scoring) with no DOM 
 - [x] 13. Rebalance heat zones (e.g. widen cool/hot bands or adjust smoothing) so most cells are passable and verify solvability via BFS in createGame
 - [x] 14. Guarantee start and exit cells are enterable (not ash) and add a solvability check/retry in createGame
 - [x] 15. Fix package.json main/exports and add a real build for packages/core so the npm-package plugin path works
-- [ ] 16. Auto-win when start==exit (1x1) and align plan/README wording on hot vs ash rules
+- [x] 16. Auto-win when start==exit (1x1) and align plan/README wording on hot vs ash rules
