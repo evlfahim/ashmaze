@@ -38,4 +38,4 @@ Keep packages/core pure (maze gen, heat simulation, rules, scoring) with no DOM 
 - [x] 9. Add score, timer, and localStorage best-run persistence
 - [x] 10. Add seeded replay and shareable run-code encode/decode
 - [x] 11. Add real-time mode toggle with deterministic tick tests
-- [ ] 12. Write README with run instructions and plugin-wrapping guide
+- [x] 12. Write README with run instructions and plugin-wrapping guide
