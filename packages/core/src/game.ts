@@ -89,17 +89,28 @@ function solvable(maze: Maze, heat: HeatMap): boolean {
 export function createGame(opts: GameOptions): Game {
   const { seed, width, height } = opts;
   const maze = generateMaze({ seed, width, height });
-  const heat = generateHeatMap({ seed, width, height });
-  // Guarantee a solvable, enterable maze: force the maze path (start->exit) to cool.
   const path = mazePath(maze);
-  for (const idx of path) heat.zones[idx] = 'cool';
-  if (!solvable(maze, heat)) {
-    // Fallback: force every non-ash cell on the path cool and re-check; this is
-    // guaranteed by the cool-restore rule, but keep a hard guarantee anyway.
-    for (const idx of path) heat.zones[idx] = 'cool';
-  }
   const start = { x: 0, y: 0 };
   const exit = { x: width - 1, y: height - 1 };
+  const startIdx = 0;
+  const exitIdx = (height - 1) * width + (width - 1);
+
+  // Retry loop: regenerate the heat map with derived seeds until the maze is
+  // solvable and start/exit are enterable. Deterministic per (seed, attempt).
+  let heat: HeatMap | null = null;
+  for (let attempt = 0; attempt < 50; attempt++) {
+    const h = generateHeatMap({ seed: seed + attempt * 7919, width, height });
+    // Guarantee start/exit enterable and force the maze path cool.
+    h.zones[startIdx] = 'cool';
+    h.zones[exitIdx] = 'cool';
+    for (const idx of path) h.zones[idx] = 'cool';
+    if (solvable(maze, h)) { heat = h; break; }
+    heat = h; // keep last attempt as fallback
+  }
+  // Final fallback: if still unsolvable, make every cell cool (guaranteed solvable).
+  if (!solvable(maze, heat!)) {
+    for (let i = 0; i < heat!.zones.length; i++) heat!.zones[i] = 'cool';
+  }
   const status: GameStatus = start.x === exit.x && start.y === exit.y ? 'won' : 'playing';
   const state: GameState = {
     seed,
@@ -111,7 +122,7 @@ export function createGame(opts: GameOptions): Game {
     start,
     exit,
   };
-  return { maze, heat, state };
+  return { maze, heat: heat!, state };
 }
 
 export function step(game: Game, dir: Direction): { game: Game; result: MoveResult } {
