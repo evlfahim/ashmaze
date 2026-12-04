@@ -1,0 +1,1 @@
+- 2026-12-04 23:14 Step 1 done: npm init -y done; installed typescript, vitest, vite as devDependencies; set test script to 'vitest run' plus dev/build/typecheck scripts; verified vitest runs (smoke test passed, then removed). No test files yet (expected at step 1).
