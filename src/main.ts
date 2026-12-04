@@ -4,6 +4,7 @@ import { describeGame, describeMove } from '../packages/core/src/a11y';
 import type { Direction } from '../packages/core/src/rules';
 import { computeScore, loadBest, saveBest, type BestRun } from '../packages/core/src/score';
 import { encodeRun, decodeRun, replayRun } from '../packages/core/src/replay';
+import { tick } from '../packages/core/src/realtime';
 
 const WIDTH = 16;
 const HEIGHT = 16;
@@ -14,6 +15,7 @@ let moveHistory: Direction[] = [];
 let startTime = performance.now();
 let elapsedMs = 0;
 let best: BestRun | null = loadBest(localStorage);
+let realtime = false;
 
 const canvas = document.getElementById('board') as HTMLCanvasElement;
 const ctx = canvas.getContext('2d')!;
@@ -27,12 +29,20 @@ const bestEl = document.getElementById('best')!;
 const runcodeEl = document.getElementById('runcode') as HTMLInputElement;
 const copyBtn = document.getElementById('copy-code') as HTMLButtonElement;
 const loadBtn = document.getElementById('load-code') as HTMLButtonElement;
+const modeBtn = document.getElementById('mode-toggle') as HTMLButtonElement;
 
 const ZONE_COLORS: Record<string, string> = {
   hot: '#e2572b',
   ash: '#4a423c',
   cool: '#2f7d6b',
 };
+
+function setMode(rt: boolean) {
+  realtime = rt;
+  modeBtn.textContent = rt ? 'Real-time' : 'Turn-based';
+  modeBtn.setAttribute('aria-pressed', String(rt));
+  announce(rt ? 'Real-time mode. Energy drains over time.' : 'Turn-based mode.');
+}
 
 function draw() {
   const m = renderModel(game);
@@ -155,6 +165,20 @@ loadBtn.addEventListener('click', () => {
   }
 });
 
+modeBtn.addEventListener('click', () => setMode(!realtime));
 window.addEventListener('keydown', handleKey);
-setInterval(() => { if (game.state.status === 'playing') draw(); }, 100);
+setInterval(() => {
+  if (game.state.status !== 'playing') return;
+  if (realtime) {
+    game = tick(game);
+    if (game.state.status !== 'playing') {
+      elapsedMs = performance.now() - startTime;
+      const score = computeScore({ status: game.state.status, turns: game.state.turns, energy: game.state.player.energy, elapsedMs });
+      const run: BestRun = { score, turns: game.state.turns, elapsedMs, seed: game.state.seed, date: new Date().toISOString() };
+      best = saveBest(localStorage, run);
+      announce('Game over: ' + game.state.status + '. ' + describeGame(game));
+    }
+  }
+  draw();
+}, 100);
 draw();

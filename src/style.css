@@ -20,3 +20,6 @@ canvas:focus-visible { outline: 3px solid #ffd27a; outline-offset: 3px; }
 .runcode button { padding: 0.4rem 0.8rem; border-radius: 6px; border: 1px solid #444; background: #2a221c; color: #f5ede4; cursor: pointer; }
 .runcode button:hover { background: #3a2e25; }
 .runcode .hint { flex-basis: 100%; margin: 0; font-size: 0.8rem; opacity: 0.8; }
+
+#mode-toggle { font: inherit; padding: 2px 10px; border-radius: 6px; border: 1px solid #8a7a6a; background: #2a221d; color: #f5e9dc; cursor: pointer; }
+#mode-toggle[aria-pressed="true"] { background: #e2572b; color: #fff; border-color: #e2572b; }
