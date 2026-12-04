@@ -27,7 +27,7 @@ TypeScript + Vite + Vitest; plain HTML/CSS/JS UI; no paid services
 Keep packages/core pure (maze gen, heat simulation, rules, scoring) with no DOM access; expose a small API (createGame, step, render data) that can be wrapped as an npm package, Web Component, or browser extension/VS Code-style plugin.
 
 ## Steps
-- [ ] 1. npm init -y && npm install -D typescript vitest vite && npm test -- --run
+- [x] 1. npm init -y && npm install -D typescript vitest vite && npm test -- --run
 - [ ] 2. Add tsconfig.json and a failing core test for maze generation
 - [ ] 3. Implement seeded maze generator in packages/core and make the test pass
 - [ ] 4. Add heat map model with hot/ash/cool tiles and unit tests
