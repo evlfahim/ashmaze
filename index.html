@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AshMaze</title>
+<link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+<main class="app">
+  <header>
+    <h1>AshMaze</h1>
+    <p class="tagline">Heat and ash are the movement rules.</p>
+  </header>
+  <section class="hud" aria-label="Game status">
+    <div>Energy <strong id="energy">100</strong></div>
+    <div>Turns <strong id="turns">0</strong></div>
+    <div>Status <strong id="status">playing</strong></div>
+  </section>
+  <canvas id="board" width="640" height="640" role="img" aria-label="Maze board"></canvas>
+  <p class="hint">Arrow keys / WASD to move. Ash blocks, hot tiles drain energy, cool tiles restore it.</p>
+</main>
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>

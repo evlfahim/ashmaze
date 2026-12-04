@@ -33,7 +33,7 @@ Keep packages/core pure (maze gen, heat simulation, rules, scoring) with no DOM 
 - [x] 4. Add heat map model with hot/ash/cool tiles and unit tests
 - [x] 5. Implement movement rules: ash blocks, heat drains energy, cool tiles restore/open paths
 - [x] 6. Add turn-based game loop and tests for win/loss conditions
-- [ ] 7. Build canvas/DOM renderer that reads core state only
+- [x] 7. Build canvas/DOM renderer that reads core state only
 - [ ] 8. Add keyboard controls and accessibility labels
 - [ ] 9. Add score, timer, and localStorage best-run persistence
 - [ ] 10. Add seeded replay and shareable run-code encode/decode
