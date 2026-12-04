@@ -27,7 +27,11 @@ describe('generateHeatMap', () => {
     const m = generateHeatMap({ seed: 3, width: 12, height: 12 });
     for (let i = 0; i < m.zones.length; i++) {
       const t = m.temps[i]!;
-      const expected = t >= 0.62 ? 'hot' : t <= 0.38 ? 'cool' : 'ash';
+      const sorted = [...m.temps].sort((a, b) => a - b);
+      const n = m.temps.length;
+      const coolT = sorted[Math.floor(0.4 * (n - 1))]!;
+      const hotT = sorted[Math.floor(0.8 * (n - 1))]!;
+      const expected = t >= hotT ? 'hot' : t <= coolT ? 'cool' : 'ash';
       expect(m.zones[i]).toBe(expected);
     }
   });

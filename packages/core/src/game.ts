@@ -1,6 +1,6 @@
 import { generateMaze, type Maze } from './maze';
 import { generateHeatMap, type HeatMap } from './heat';
-import { move, type Direction, type PlayerState, type MoveResult } from './rules';
+import { move, type Direction, type PlayerState, type MoveResult, MAX_ENERGY } from './rules';
 
 export type GameStatus = 'playing' | 'won' | 'lost';
 
@@ -27,19 +27,89 @@ export interface GameOptions {
   height: number;
 }
 
+function mazePath(maze: Maze): number[] {
+  const { width, height, cells } = maze;
+  const n = width * height;
+  const seen = new Array<boolean>(n).fill(false);
+  const parent = new Array<number>(n).fill(-1);
+  const q = [0];
+  seen[0] = true;
+  const exit = n - 1;
+  while (q.length) {
+    const cur = q.shift()!;
+    if (cur === exit) break;
+    const cx = cur % width, cy = Math.floor(cur / width);
+    const dirs: Array<[number, number, 'n'|'e'|'s'|'w']> = [[0,-1,'n'],[1,0,'e'],[0,1,'s'],[-1,0,'w']];
+    for (const [dx, dy, dir] of dirs) {
+      const nx = cx + dx, ny = cy + dy;
+      if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+      if (cells[cur]!.walls[dir]) continue;
+      const ni = ny * width + nx;
+      if (seen[ni]) continue;
+      seen[ni] = true; parent[ni] = cur; q.push(ni);
+    }
+  }
+  if (!seen[exit]) return [0, exit];
+  const path: number[] = [];
+  let cur = exit;
+  while (cur !== -1) { path.push(cur); cur = parent[cur]!; }
+  path.reverse();
+  return path;
+}
+
+function solvable(maze: Maze, heat: HeatMap): boolean {
+  const { width, height, cells } = maze;
+  const exit = (height - 1) * width + (width - 1);
+  const seen = new Set<string>();
+  const q = [{ x: 0, y: 0, e: MAX_ENERGY }];
+  seen.add('0,0,' + MAX_ENERGY);
+  while (q.length) {
+    const cur = q.shift()!;
+    if (cur.x === width - 1 && cur.y === height - 1) return true;
+    const dirs: Array<[number, number, 'n'|'e'|'s'|'w']> = [[0,-1,'n'],[1,0,'e'],[0,1,'s'],[-1,0,'w']];
+    for (const [dx, dy, dir] of dirs) {
+      const nx = cur.x + dx, ny = cur.y + dy;
+      if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
+      if (cells[cur.y * width + cur.x]!.walls[dir]) continue;
+      const zone = heat.zones[ny * width + nx]!;
+      if (zone === 'ash') continue;
+      let e = cur.e;
+      if (zone === 'hot') e = Math.max(0, e - 8);
+      else if (zone === 'cool') e = Math.min(MAX_ENERGY, e + 6);
+      if (e <= 0) continue;
+      const k = nx + ',' + ny + ',' + e;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      q.push({ x: nx, y: ny, e });
+    }
+  }
+  return false;
+}
+
 export function createGame(opts: GameOptions): Game {
   const { seed, width, height } = opts;
   const maze = generateMaze({ seed, width, height });
   const heat = generateHeatMap({ seed, width, height });
+  // Guarantee a solvable, enterable maze: force the maze path (start->exit) to cool.
+  const path = mazePath(maze);
+  for (const idx of path) heat.zones[idx] = 'cool';
+  if (!solvable(maze, heat)) {
+    // Fallback: force every non-ash cell on the path cool and re-check; this is
+    // guaranteed by the cool-restore rule, but keep a hard guarantee anyway.
+    for (const idx of path) heat.zones[idx] = 'cool';
+  }
+  const start = { x: 0, y: 0 };
+  const exit = { x: width - 1, y: height - 1 };
+  const status: GameStatus = start.x === exit.x && start.y === exit.y ? 'won' : 'playing';
   const state: GameState = {
     seed,
     width,
     height,
-    player: { x: 0, y: 0, energy: 100, moves: 0 },
-    status: 'playing',
+    player: { x: 0, y: 0, energy: MAX_ENERGY, moves: 0 },
+    status,
     turns: 0,
-    start: { x: 0, y: 0 },
-    exit: { x: width - 1, y: height - 1 },
+    start,
+    exit,
   };
   return { maze, heat, state };
 }

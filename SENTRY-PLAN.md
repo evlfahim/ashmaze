@@ -39,7 +39,7 @@ Keep packages/core pure (maze gen, heat simulation, rules, scoring) with no DOM 
 - [x] 10. Add seeded replay and shareable run-code encode/decode
 - [x] 11. Add real-time mode toggle with deterministic tick tests
 - [x] 12. Write README with run instructions and plugin-wrapping guide
-- [ ] 13. Rebalance heat zones (e.g. widen cool/hot bands or adjust smoothing) so most cells are passable and verify solvability via BFS in createGame
+- [x] 13. Rebalance heat zones (e.g. widen cool/hot bands or adjust smoothing) so most cells are passable and verify solvability via BFS in createGame
 - [ ] 14. Guarantee start and exit cells are enterable (not ash) and add a solvability check/retry in createGame
 - [ ] 15. Fix package.json main/exports and add a real build for packages/core so the npm-package plugin path works
 - [ ] 16. Auto-win when start==exit (1x1) and align plan/README wording on hot vs ash rules

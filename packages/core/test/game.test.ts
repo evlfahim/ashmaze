@@ -49,6 +49,8 @@ describe('turn-based game loop', () => {
     expect(['playing', 'won']).toContain(r.game.state.status);
     // Direct loss test: set energy to 0 via repeated hot moves is complex; instead test loss via step with energy 0 already
     const g3 = createGame({ seed: 2, width: 3, height: 1 });
+    // force the cell to the east hot so the move drains energy
+    g3.heat.zones[1] = 'hot';
     const low3 = { ...g3, state: { ...g3.state, player: { ...g3.state.player, energy: 5 } } };
     const r3 = step(low3, 'e');
     expect(r3.result.moved).toBe(true);
